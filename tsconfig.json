@@ -15,6 +15,8 @@
     "noUncheckedIndexedAccess": true,
     "noImplicitReturns": true
   },
+
+  
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "tests"]
 }
