@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Subtle grid pattern for Excalidraw/draw.io feel -->
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#eef1f5" stroke-width="1"/>
+    </pattern>
+
+    <!-- Drop shadow -->
+    <filter id="shadow" x="-6%" y="-6%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <!-- Arrowheads -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="860" fill="#f8fafc"/>
+  <rect width="1440" height="860" fill="url(#grid)"/>
+
+  <!-- Header Bar -->
+  <rect x="32" y="24" width="1376" height="72" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="58" y="57" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0.2">Reliable Shopify Webhook Processing Architecture</text>
+  <text x="58" y="80" fill="#cbd5e1" font-size="13">Durable ingestion, idempotent deduplication, exponential backoff retries, DLQ replay &amp; observability (Code To Couture — BE-CTC-2026)</text>
+  <rect x="1210" y="42" width="174" height="36" rx="18" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="1297" y="65" fill="#93c5fd" font-size="12" font-weight="600" text-anchor="middle">Target ACK: &lt; 250 ms</text>
+
+  <!-- Zone Frames -->
+  <!-- Zone 1: External -->
+  <rect x="32" y="120" width="190" height="370" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="50" y="144" fill="#166534" font-size="11" font-weight="700" letter-spacing="0.8">EXTERNAL SOURCE</text>
+
+  <!-- Zone 2: Edge / Ingestion -->
+  <rect x="248" y="120" width="270" height="370" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="266" y="144" fill="#1e40af" font-size="11" font-weight="700" letter-spacing="0.8">INGESTION &amp; GATEWAY</text>
+
+  <!-- Zone 3: Durability & Queueing -->
+  <rect x="544" y="120" width="286" height="530" rx="12" fill="#fefce8" stroke="#fde047" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="562" y="144" fill="#854d0e" font-size="11" font-weight="700" letter-spacing="0.8">DURABILITY &amp; QUEUING</text>
+
+  <!-- Zone 4: Processing & Retries -->
+  <rect x="856" y="120" width="286" height="530" rx="12" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="874" y="144" fill="#6b21a8" font-size="11" font-weight="700" letter-spacing="0.8">WORKER &amp; RETRY ENGINE</text>
+
+  <!-- Zone 5: Downstream Services -->
+  <rect x="1168" y="120" width="240" height="370" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="1186" y="144" fill="#9a3412" font-size="11" font-weight="700" letter-spacing="0.8">DOWNSTREAM SERVICES</text>
+
+  <!-- Zone 6: Observability -->
+  <rect x="32" y="676" width="1376" height="156" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="56" y="702" fill="#334155" font-size="11" font-weight="700" letter-spacing="0.8">OBSERVABILITY, ALERTING &amp; RECONCILIATION LAYER</text>
+
+  <!-- ===== NODES ===== -->
+
+  <!-- 1. Shopify Store -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="210" width="150" height="122" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <rect x="52" y="210" width="150" height="30" rx="10" fill="#16a34a"/>
+    <rect x="52" y="226" width="150" height="14" fill="#16a34a"/>
+    <text x="127" y="230" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Shopify Store</text>
+    <text x="127" y="264" fill="#0f172a" font-size="11.5" font-weight="600" text-anchor="middle">orders/create</text>
+    <text x="127" y="282" fill="#0f172a" font-size="11.5" font-weight="600" text-anchor="middle">orders/updated</text>
+    <text x="127" y="300" fill="#0f172a" font-size="11.5" font-weight="600" text-anchor="middle">products/update</text>
+    <text x="127" y="320" fill="#475569" font-size="9.5" text-anchor="middle">Retries up to 19x / 48h</text>
+  </g>
+
+  <!-- Shopify headers badge -->
+  <rect x="52" y="362" width="150" height="86" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="64" y="382" fill="#14532d" font-size="10.5" font-weight="700">Webhook Headers:</text>
+  <text x="64" y="400" fill="#166534" font-size="9.8" font-family="ui-monospace, monospace">X-Shopify-Webhook-Id</text>
+  <text x="64" y="416" fill="#166534" font-size="9.8" font-family="ui-monospace, monospace">X-Shopify-Hmac-Sha256</text>
+  <text x="64" y="432" fill="#166534" font-size="9.8" font-family="ui-monospace, monospace">X-Shopify-Topic</text>
+
+  <!-- 2. API Gateway / Load Balancer -->
+  <g filter="url(#shadow)">
+    <rect x="272" y="166" width="222" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="383" y="196" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">HTTPS Load Balancer / WAF</text>
+    <text x="383" y="216" fill="#475569" font-size="11" text-anchor="middle">TLS termination · Rate limit · Size cap</text>
+  </g>
+
+  <!-- 3. Webhook Ingestion Service -->
+  <g filter="url(#shadow)">
+    <rect x="272" y="266" width="222" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="272" y="266" width="222" height="30" rx="10" fill="#2563eb"/>
+    <rect x="272" y="282" width="222" height="14" fill="#2563eb"/>
+    <text x="383" y="286" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Webhook Ingestion API</text>
+    <text x="288" y="318" fill="#0f172a" font-size="11.5" font-weight="600">1. Read raw request body</text>
+    <text x="288" y="338" fill="#0f172a" font-size="11.5" font-weight="600">2. Verify HMAC-SHA256</text>
+    <text x="299" y="354" fill="#64748b" font-size="10">(timingSafeEqual; 401 if bad)</text>
+    <text x="288" y="376" fill="#0f172a" font-size="11.5" font-weight="600">3. Persist &amp; dedupe event</text>
+    <text x="299" y="392" fill="#64748b" font-size="10">UNIQUE(webhook_id) inbox row</text>
+    <text x="288" y="414" fill="#0f172a" font-size="11.5" font-weight="600">4. Enqueue job message</text>
+    <text x="288" y="438" fill="#059669" font-size="11.5" font-weight="700">5. Return 200 OK immediately</text>
+  </g>
+
+  <!-- 4. PostgreSQL Inbox / Outbox Table -->
+  <g filter="url(#shadow)">
+    <rect x="568" y="168" width="238" height="162" rx="10" fill="#ffffff" stroke="#ca8a04" stroke-width="2"/>
+    <rect x="568" y="168" width="238" height="30" rx="10" fill="#ca8a04"/>
+    <rect x="568" y="184" width="238" height="14" fill="#ca8a04"/>
+    <text x="687" y="188" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">PostgreSQL (Webhook Inbox)</text>
+    <text x="584" y="218" fill="#0f172a" font-size="10.8" font-family="ui-monospace, monospace" font-weight="700">webhook_events</text>
+    <text x="584" y="236" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">• webhook_id (UNIQUE KEY)</text>
+    <text x="584" y="253" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">• shop_domain, topic, payload</text>
+    <text x="584" y="270" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">• status (received|processing|</text>
+    <text x="596" y="285" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">done|failed|dead)</text>
+    <text x="584" y="302" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">• attempts, last_error</text>
+    <text x="584" y="319" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">• event_updated_at (ordering)</text>
+  </g>
+
+  <!-- 5. Main Queue (SQS / BullMQ) -->
+  <g filter="url(#shadow)">
+    <rect x="568" y="366" width="238" height="106" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="568" y="366" width="238" height="30" rx="10" fill="#d97706"/>
+    <rect x="568" y="382" width="238" height="14" fill="#d97706"/>
+    <text x="687" y="386" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Primary Queue (SQS / BullMQ)</text>
+    <text x="687" y="416" fill="#0f172a" font-size="11.2" font-weight="600" text-anchor="middle">Durable buffered event jobs</text>
+    <text x="687" y="435" fill="#475569" font-size="10.3" text-anchor="middle">Visibility timeout · At-least-once</text>
+    <text x="687" y="452" fill="#475569" font-size="10.3" text-anchor="middle">Survives downstream outages</text>
+  </g>
+
+  <!-- 6. Dead Letter Queue -->
+  <g filter="url(#shadow)">
+    <rect x="568" y="514" width="238" height="114" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <rect x="568" y="514" width="238" height="30" rx="10" fill="#dc2626"/>
+    <rect x="568" y="530" width="238" height="14" fill="#dc2626"/>
+    <text x="687" y="534" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Dead Letter Queue (DLQ)</text>
+    <text x="687" y="564" fill="#7f1d1d" font-size="11" font-weight="600" text-anchor="middle">Events after max retries (e.g. 5)</text>
+    <text x="687" y="582" fill="#991b1b" font-size="10.2" text-anchor="middle">or permanent 4xx / poison payloads</text>
+    <text x="687" y="608" fill="#dc2626" font-size="10.5" font-weight="700" text-anchor="middle">Alert on depth &gt; 0 · Manual Replay</text>
+  </g>
+
+  <!-- 7. Worker Pool -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="168" width="238" height="206" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="880" y="168" width="238" height="30" rx="10" fill="#7c3aed"/>
+    <rect x="880" y="184" width="238" height="14" fill="#7c3aed"/>
+    <text x="999" y="188" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Webhook Worker Pool</text>
+    <text x="896" y="219" fill="#0f172a" font-size="11.2" font-weight="600">• Atomic claim &amp; idempotency</text>
+    <text x="906" y="235" fill="#64748b" font-size="10">Skip if status = 'done'</text>
+    <text x="896" y="258" fill="#0f172a" font-size="11.2" font-weight="600">• Stale event guard</text>
+    <text x="906" y="274" fill="#64748b" font-size="10">Compare event_updated_at</text>
+    <text x="896" y="297" fill="#0f172a" font-size="11.2" font-weight="600">• Dispatch by topic handler</text>
+    <text x="896" y="320" fill="#0f172a" font-size="11.2" font-weight="600">• Circuit breaker</text>
+    <text x="906" y="336" fill="#64748b" font-size="10">Pause calls on 5xx outage</text>
+    <text x="896" y="359" fill="#059669" font-size="11.2" font-weight="700">• Mark 'done' + ACK message</text>
+  </g>
+
+  <!-- 8. Retry Scheduler -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="408" width="238" height="114" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
+    <text x="999" y="434" fill="#581c87" font-size="13" font-weight="700" text-anchor="middle">Retry Policy (Transient Errors)</text>
+    <text x="999" y="456" fill="#0f172a" font-size="11" font-weight="600" text-anchor="middle">Exponential Backoff + Full Jitter</text>
+    <text x="999" y="476" fill="#475569" font-size="10.2" font-family="ui-monospace, monospace" text-anchor="middle">30s → 2m → 8m → 30m → 2h</text>
+    <text x="999" y="497" fill="#6b21a8" font-size="10.2" text-anchor="middle">5xx / Timeout / 429 → Re-queue</text>
+    <text x="999" y="512" fill="#dc2626" font-size="10.2" text-anchor="middle">4xx schema error → Direct to DLQ</text>
+  </g>
+
+  <!-- 9. Ops Replay Tool -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="550" width="238" height="78" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="999" y="578" fill="#9f1239" font-size="12.5" font-weight="700" text-anchor="middle">Ops Replay API / CLI</text>
+    <text x="999" y="597" fill="#881337" font-size="10.5" text-anchor="middle">Inspect payload, fix downstream bug,</text>
+    <text x="999" y="613" fill="#881337" font-size="10.5" text-anchor="middle">safely re-drive DLQ → Primary Queue</text>
+  </g>
+
+  <!-- 10. Downstream Services -->
+  <g filter="url(#shadow)">
+    <rect x="1190" y="168" width="196" height="82" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="1288" y="200" fill="#9a3412" font-size="13" font-weight="700" text-anchor="middle">Order Service API</text>
+    <text x="1288" y="220" fill="#475569" font-size="10.5" text-anchor="middle">Idempotent upsert by</text>
+    <text x="1288" y="235" fill="#475569" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle">shopify_order_id</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1190" y="274" width="196" height="82" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="1288" y="306" fill="#9a3412" font-size="13" font-weight="700" text-anchor="middle">Catalog / Inventory</text>
+    <text x="1288" y="326" fill="#475569" font-size="10.5" text-anchor="middle">Sync SKU stock &amp; prices</text>
+    <text x="1288" y="341" fill="#475569" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle">products/update</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1190" y="380" width="196" height="82" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="1288" y="412" fill="#9a3412" font-size="13" font-weight="700" text-anchor="middle">Notifications / CRM</text>
+    <text x="1288" y="432" fill="#475569" font-size="10.5" text-anchor="middle">Email / WhatsApp / Slack</text>
+    <text x="1288" y="447" fill="#475569" font-size="10.5" text-anchor="middle">with deduped event ID</text>
+  </g>
+
+  <!-- 11. Observability Cards -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="720" width="310" height="90" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="74" y="746" fill="#0f172a" font-size="12.5" font-weight="700">Structured Logs &amp; Traces</text>
+    <text x="74" y="766" fill="#475569" font-size="10.8">JSON logs (Pino / OpenTelemetry) correlated by</text>
+    <text x="74" y="783" fill="#334155" font-size="10.2" font-family="ui-monospace, monospace">webhook_id · shop_domain · topic · attempt</text>
+    <text x="74" y="799" fill="#64748b" font-size="10">Shipped to Datadog / CloudWatch / Grafana Loki</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="394" y="720" width="318" height="90" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="412" y="746" fill="#0f172a" font-size="12.5" font-weight="700">Key Metrics &amp; Dashboards</text>
+    <text x="412" y="766" fill="#475569" font-size="10.8">• Ingestion rate, HMAC failures, p95 ACK latency</text>
+    <text x="412" y="783" fill="#475569" font-size="10.8">• Queue depth &amp; oldest message age (lag)</text>
+    <text x="412" y="800" fill="#475569" font-size="10.8">• Worker success / retry / duplicate-skip / DLQ</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="740" y="720" width="318" height="90" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="758" y="746" fill="#991b1b" font-size="12.5" font-weight="700">Alerts (PagerDuty / Slack)</text>
+    <text x="758" y="766" fill="#475569" font-size="10.8">• DLQ depth &gt; 0 (immediate Slack / Pager)</text>
+    <text x="758" y="783" fill="#475569" font-size="10.8">• Oldest queued msg &gt; 5 min · Error rate &gt; 2%</text>
+    <text x="758" y="800" fill="#475569" font-size="10.8">• HMAC 401 spike · 0 webhooks for 30+ min</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1086" y="720" width="298" height="90" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="1104" y="746" fill="#065f46" font-size="12.5" font-weight="700">Reconciliation Cron (Hourly)</text>
+    <text x="1104" y="766" fill="#475569" font-size="10.8">Polls Shopify Admin API for orders updated</text>
+    <text x="1104" y="783" fill="#475569" font-size="10.8">in the last window to catch any missed</text>
+    <text x="1104" y="800" fill="#475569" font-size="10.8">or silently dropped webhooks automatically.</text>
+  </g>
+
+  <!-- ===== ARROWS / DATA FLOW ===== -->
+
+  <!-- Shopify -> Load Balancer -->
+  <path d="M 202 250 L 236 250 L 236 202 L 269 202" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="235" y="178" fill="#1d4ed8" font-size="10.2" font-weight="700" text-anchor="middle">HTTPS</text>
+  <text x="235" y="191" fill="#1d4ed8" font-size="9.5" font-weight="600" text-anchor="middle">POST</text>
+
+  <!-- Return 200 OK to Shopify -->
+  <path d="M 272 316 L 230 316 L 230 296 L 205 296" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="236" y="330" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">200 OK</text>
+
+  <!-- LB -> Ingestion API -->
+  <path d="M 383 238 L 383 263" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Ingestion API -> Postgres Inbox -->
+  <path d="M 494 316 L 528 316 L 528 248 L 565 248" fill="none" stroke="#ca8a04" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <text x="530" y="238" fill="#854d0e" font-size="10" font-weight="700" text-anchor="middle">INSERT</text>
+
+  <!-- Ingestion API -> Queue (Outbox publisher) -->
+  <path d="M 494 416 L 565 416" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <text x="530" y="407" fill="#9a3412" font-size="10" font-weight="700" text-anchor="middle">Enqueue</text>
+
+  <!-- Outbox fallback note line: Postgres -> Queue -->
+  <path d="M 687 330 L 687 363" fill="none" stroke="#ca8a04" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <text x="748" y="350" fill="#854d0e" font-size="9.5" text-anchor="middle">Outbox relay (safety net)</text>
+
+  <!-- Queue -> Worker Pool -->
+  <path d="M 806 404 L 842 404 L 842 268 L 877 268" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="842" y="256" fill="#5b21b6" font-size="10" font-weight="700" text-anchor="middle">Consume</text>
+
+  <!-- Worker Pool -> Postgres (claim & mark done) -->
+  <path d="M 880 218 L 809 218" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="844" y="209" fill="#334155" font-size="9.5" font-weight="600" text-anchor="middle">Claim / Done</text>
+
+  <!-- Worker Pool -> Downstream Services -->
+  <path d="M 1118 228 L 1152 228 L 1152 208 L 1187 208" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1118 272 L 1152 272 L 1152 315 L 1187 315" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1118 316 L 1152 316 L 1152 421 L 1187 421" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Worker Pool -> Retry Policy -->
+  <path d="M 999 374 L 999 405" fill="none" stroke="#9333ea" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1044" y="394" fill="#6b21a8" font-size="9.5" font-weight="600">On Failure</text>
+
+  <!-- Retry Policy -> Queue (backoff re-enqueue) -->
+  <path d="M 880 448 L 809 448" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+  <text x="844" y="464" fill="#9a3412" font-size="9.5" font-weight="600" text-anchor="middle">Delayed</text>
+  <text x="844" y="476" fill="#9a3412" font-size="9.5" font-weight="600" text-anchor="middle">Retry</text>
+
+  <!-- Retry Policy -> DLQ -->
+  <path d="M 880 492 L 844 492 L 844 556 L 809 556" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+  <rect x="814" y="514" width="60" height="15" rx="4" fill="#faf5ff"/>
+  <text x="844" y="525" fill="#b91c1c" font-size="9.2" font-weight="700" text-anchor="middle">Max Retries</text>
+
+  <!-- DLQ -> Ops Replay -->
+  <path d="M 806 592 L 877 592" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowRed)"/>
+  <text x="842" y="608" fill="#991b1b" font-size="9.2" text-anchor="middle">Inspect</text>
+
+  <!-- Ops Replay -> Primary Queue (routed cleanly outside left edge of DLQ) -->
+  <path d="M 999 628 L 999 644 L 552 644 L 552 446 L 565 446" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowGreen)"/>
+  <rect x="690" y="635" width="176" height="16" rx="4" fill="#fefce8"/>
+  <text x="778" y="647" fill="#065f46" font-size="9.5" font-weight="700" text-anchor="middle">Manual Replay → Primary Queue</text>
+
+  <!-- Dashed telemetry taps to Observability Layer (routed in clean corridors) -->
+  <path d="M 383 462 L 383 676" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+  <path d="M 687 628 L 687 676" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+  <path d="M 1118 354 L 1134 354 L 1134 676" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+  <text x="412" y="666" fill="#475569" font-size="9.5">logs / metrics / traces</text>
+
+  <!-- Legend -->
+  <rect x="48" y="514" width="470" height="114" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="538" fill="#0f172a" font-size="11.5" font-weight="700">FLOW LEGEND</text>
+  <line x1="66" y1="558" x2="108" y2="558" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="118" y="562" fill="#334155" font-size="10.5">Primary webhook ingestion path</text>
+  <line x1="66" y1="581" x2="108" y2="581" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="118" y="585" fill="#334155" font-size="10.5">Fast 200 ACK / safe DLQ replay</text>
+  <line x1="66" y1="604" x2="108" y2="604" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+  <text x="118" y="608" fill="#334155" font-size="10.5">Durable write &amp; delayed retry</text>
+  <line x1="306" y1="558" x2="344" y2="558" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+  <text x="354" y="562" fill="#334155" font-size="10.5">Poison / DLQ escalation</text>
+  <line x1="306" y1="581" x2="344" y2="581" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+  <text x="354" y="585" fill="#334155" font-size="10.5">Telemetry &amp; state updates</text>
+  <text x="306" y="608" fill="#475569" font-size="9.6" font-weight="600">At-least-once + idempotent consumer</text>
+</svg>

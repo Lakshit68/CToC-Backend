@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ctc-order-management-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: API_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: ./data/orders.db
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      - key: RATE_LIMIT_MAX_WRITES
+        value: "20"
+      - key: CORS_ORIGIN
+        value: "*"

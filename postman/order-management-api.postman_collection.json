@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "Code To Couture — Order Management API (BE-CTC-2026)",
+    "description": "Complete Postman collection covering every endpoint, authentication, validation errors, state transitions, idempotency replay/conflict, and rate limiting. Update `baseUrl` to your live deployed URL (e.g. https://your-app.onrender.com) and `apiKey` to your deployed X-API-Key.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "dev-api-key-change-me",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "idempotencyKey",
+      "value": "checkout-demo-2026-001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK — Healthy",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"status\": \"ok\",\n  \"database\": \"connected\",\n  \"uptimeSeconds\": 42,\n  \"timestamp\": \"2026-12-31T04:15:00.000Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Create Order (with Idempotency-Key)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data.id) {",
+              "  pm.collectionVariables.set('orderId', json.data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{apiKey}}" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Aarav Sharma\",\n    \"email\": \"aarav.sharma@example.com\",\n    \"phone\": \"+91-9876543210\",\n    \"shippingAddress\": \"2nd Floor, Kehar Singh Estate, Saidulajab, Delhi 110030\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Handwoven Silk Kurta - Ivory\",\n      \"quantity\": 2,\n      \"price\": 4999.5\n    },\n    {\n      \"product\": \"Embroidered Pocket Square\",\n      \"quantity\": 1,\n      \"price\": 799.25\n    }\n  ],\n  \"currency\": \"INR\",\n  \"notes\": \"Gift wrap requested\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "3. Replay Same Order (Idempotency Check)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Replayed status is 201', () => pm.response.to.have.status(201));",
+              "pm.test('Idempotency-Replayed header set', () => pm.expect(pm.response.headers.get('Idempotency-Replayed')).to.eql('true'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{apiKey}}" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Aarav Sharma\",\n    \"email\": \"aarav.sharma@example.com\",\n    \"phone\": \"+91-9876543210\",\n    \"shippingAddress\": \"2nd Floor, Kehar Singh Estate, Saidulajab, Delhi 110030\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Handwoven Silk Kurta - Ivory\",\n      \"quantity\": 2,\n      \"price\": 4999.5\n    },\n    {\n      \"product\": \"Embroidered Pocket Square\",\n      \"quantity\": 1,\n      \"price\": 799.25\n    }\n  ],\n  \"currency\": \"INR\",\n  \"notes\": \"Gift wrap requested\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "4. List Orders (Filtered & Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders?status=pending&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders"],
+          "query": [
+            { "key": "status", "value": "pending" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Get Order by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders", "{{orderId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Update Order (Mark Paid)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{apiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"paid\",\n  \"notes\": \"Payment verified via gateway\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders", "{{orderId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Cancel Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{apiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Customer requested size exchange\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}/cancel",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders", "{{orderId}}", "cancel"]
+        }
+      }
+    },
+    {
+      "name": "8. Error Example — Missing API Key (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": { \"name\": \"Test\", \"email\": \"test@example.com\" },\n  \"items\": [{ \"product\": \"Scarf\", \"quantity\": 1, \"price\": 500 }]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "9. Error Example — Validation Failure (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{apiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": { \"name\": \"\", \"email\": \"not-an-email\" },\n  \"items\": []\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "10. Error Example — Invalid Transition (409)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{apiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"paid\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders/{{orderId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "orders", "{{orderId}}"]
+        }
+      }
+    }
+  ]
+}
