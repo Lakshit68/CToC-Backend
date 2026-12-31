@@ -10,6 +10,7 @@ Keep it clear, calm, and structured — hit **every item the brief asks for**:
 - Show the live deployed URL (`/health` returning `200 OK` with `"database": "connected"`).
 
 ### 1:00 – 4:00 | Live API Demo (Postman / curl / Swagger `/docs`)
+
 Hit your **live deployed URL** in real time:
 1. Show `POST /api/v1/orders` **without** `X-API-Key` → `401 Unauthorized`.
 2. Show `POST /api/v1/orders` with invalid payload → `400 Bad Request` (`VALIDATION_ERROR` with field details).
