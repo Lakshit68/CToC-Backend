@@ -5,9 +5,10 @@ tests
 coverage
 .git
 .env
+
 *.db
 *.db-shm
-*.db-wal
+
 docs
 postman
 scripts
