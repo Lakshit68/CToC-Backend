@@ -1,7 +1,6 @@
 # Part 2: System Design — Reliable Shopify Webhook Processing Architecture
 
-> **Assignment:** Code To Couture — Backend Developer Technical Assignment (`BE-CTC-2026`)
-> **Problem Statement:** Design a simple, reliable architecture for receiving and processing webhook events from a Shopify store (e.g., `orders/create`, `orders/updated`, `products/update`) that stays resilient even when a downstream service is briefly unavailable.
+
 
 ---
 
