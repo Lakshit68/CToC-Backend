@@ -14,6 +14,7 @@ const apiKey = process.env.API_KEY ?? 'dev-api-key-change-me';
 const total = Number(process.env.TOTAL ?? 30);
 const concurrency = Number(process.env.CONCURRENCY ?? 6);
 
+
 const payload = {
   customer: {
     name: 'Load Test Customer',
