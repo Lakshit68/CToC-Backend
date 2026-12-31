@@ -56,12 +56,12 @@ Hi Ashutosh and Code To Couture Team,
 Please find my submission for the Backend Developer Technical Assignment (BE-CTC-2026).
 
 Links & Proof of Work:
-- GitHub Repository: https://github.com/<your-username>/<repo-name>
-- Live Deployed API Base URL: https://<your-deployed-url>
-- Interactive Swagger / OpenAPI Docs: https://<your-deployed-url>/docs
-- Raw OpenAPI 3.1 Spec: https://<your-deployed-url>/openapi.json
-- Postman Collection (in repo): https://github.com/<your-username>/<repo-name>/blob/main/postman/order-management-api.postman_collection.json
-- System Design Write-Up & Architecture Diagram: https://github.com/<your-username>/<repo-name>/blob/main/docs/system-design.md
+- GitHub Repository: https://github.com/Lakshit68/CToC-Backend
+- Live Deployed API Base URL: https://ctoc-backend-n1dq.onrender.com
+- Interactive Swagger / OpenAPI Docs: https://ctoc-backend-n1dq.onrender.com/docs
+- Raw OpenAPI 3.1 Spec: https://ctoc-backend-n1dq.onrender.com/openapi.json
+- Postman Collection (in repo): https://github.com/Lakshit68/CToC-Backend/blob/main/postman/order-management-api.postman_collection.json
+- System Design Write-Up & Architecture Diagram: https://github.com/Lakshit68/CToC-Backend/blob/main/docs/system-design.md
 - Walkthrough Video (8-12 min): <Loom or shared Google Drive link>
 
 Demo API Key (for testing write endpoints on the live URL):

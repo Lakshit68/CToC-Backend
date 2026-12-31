@@ -11,11 +11,10 @@ Backend Developer Technical Assignment submission for **Code To Couture**.
 
 ## Live Deployment
 
-> **TODO (before submitting email):** Replace these placeholders after deploying to Render / Railway / Fly.io:
-> - **Live Base URL:** `https://<your-deployed-url>`
-> - **Interactive Swagger Docs:** `https://<your-deployed-url>/docs`
-> - **OpenAPI 3.1 Spec:** `https://<your-deployed-url>/openapi.json`
-> - **Health Check:** `https://<your-deployed-url>/health`
+- **Live Base URL:** https://ctoc-backend-n1dq.onrender.com
+- **Interactive Swagger Docs:** https://ctoc-backend-n1dq.onrender.com/docs
+- **OpenAPI 3.1 Spec:** https://ctoc-backend-n1dq.onrender.com/openapi.json
+- **Health Check:** https://ctoc-backend-n1dq.onrender.com/health
 
 ---
 
@@ -279,9 +278,10 @@ Prints the HTTP status breakdown (`201` vs `429`), throughput, p50/p95/max laten
 - [x] Load-test script (`scripts/load-test.mjs`)
 - [x] Part 2 system design write-up with embedded PNG architecture diagram
 - [x] Dockerfile, `render.yaml`, `railway.json`
-- [ ] Push repo to GitHub
-- [ ] Deploy to Render / Railway / Fly.io and paste live URL above
+- [x] Push repo to GitHub (`https://github.com/Lakshit68/CToC-Backend`)
+- [x] Deploy to Render (`https://ctoc-backend-n1dq.onrender.com`)
 - [ ] Run `scripts/load-test.mjs` against the **live URL** and capture screenshot/output
-- [ ] Update Postman collection `baseUrl` / verify Swagger against the **live URL**
+- [x] Update Postman collection `baseUrl` to the **live URL**
+- [ ] Verify Postman/Swagger write endpoints with your deployed `API_KEY`
 - [ ] Record 8–12 min walkthrough video (Loom / Google Drive link) — see [`docs/walkthrough-guide.md`](./docs/walkthrough-guide.md)
 - [ ] Send email to `ashutosh@codetocouture.com` and `hr@codetocouture.com` with subject containing **`BE-CTC-2026`**
